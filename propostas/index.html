@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homepages Pragmatic</title>
+<style>
+@font-face{font-family:"Rink";font-weight:400;font-display:swap;src:url("../fonts/Rink-Regular.ttf") format("truetype")}
+@font-face{font-family:"Rink";font-weight:500;font-display:swap;src:url("../fonts/Rink-Medium.ttf") format("truetype")}
+@font-face{font-family:"Rink";font-weight:600;font-display:swap;src:url("../fonts/Rink-Semibold.ttf") format("truetype")}
+@font-face{font-family:"Rink";font-weight:700;font-display:swap;src:url("../fonts/Rink-Bold.ttf") format("truetype")}
+:root{
+  --komaru:#2C2E5F;--komaru-80:#494b7d;--komaru-60:#686a96;--komaru-10:#e7e7ef;--komaru-dark:#1f2147;
+  --crimson:#E22B4A;--crimson-90:#c91f3d;
+  --paper:#fff;--page:#F7F6F2;--bone:#EEECE5;--line:#DCDCE3;
+  --font:"Rink","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page);color:var(--komaru)}
+body{font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--crimson);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 36px}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--crimson);display:inline-block;flex:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson)}
+.em{color:var(--crimson)}
+.btn{font:600 14px var(--font);padding:13px 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background .22s var(--ease),transform .22s var(--ease)}
+.btn-accent{background:var(--crimson);color:#fff;box-shadow:0 12px 28px rgba(226,43,74,.22)}
+.btn-accent:hover{background:var(--crimson-90);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--komaru);box-shadow:inset 0 0 0 1.5px var(--komaru)}
+.btn-ghost:hover{background:var(--komaru);color:#fff}
+.on-dark .btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.on-dark .btn-ghost:hover{background:#fff;color:var(--komaru)}
+.disp{font-weight:600;letter-spacing:-.035em;line-height:.98;text-transform:lowercase}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.nav svg{height:38px;width:auto;display:block;color:var(--komaru)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none}.nav ul a:hover{color:var(--crimson)}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{padding:10px 16px}}
+body.v-b .nav{background:color-mix(in srgb,var(--komaru) 92%,transparent);border-color:rgba(255,255,255,.14)}
+body.v-b .nav svg,body.v-b .nav ul{color:#fff}
+
+/* switcher */
+.sw{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;display:flex;gap:4px;padding:5px;background:var(--komaru-dark);border-radius:999px;box-shadow:0 18px 40px rgba(31,33,71,.35)}
+.sw button{font:600 13px var(--font);color:rgba(255,255,255,.7);background:none;border:0;padding:10px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.sw button b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.12);font-size:12px;color:#fff}
+.sw button[aria-pressed=true]{background:#fff;color:var(--komaru)}
+.sw button[aria-pressed=true] b{background:var(--crimson)}
+@media(max-width:560px){.sw button span{display:none}.sw button{padding:8px}}
+.variant{display:none}.variant.on{display:block}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ A · fundadores ============ */
+.a-hero{padding:56px 0 72px}
+.a-hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px;align-items:center}
+.a-hero h1{font-size:clamp(46px,7.4vw,104px)}
+.a-hero p{font-size:19px;color:var(--komaru-80);max-width:44ch;margin:26px 0 32px}
+.a-hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.a-duo{position:relative;aspect-ratio:1/1;border-radius:28px;background:var(--komaru-10);overflow:hidden}
+.a-duo .big{position:absolute;width:74%;aspect-ratio:1;border-radius:50%;background:var(--crimson);left:13%;top:16%;transform:scale(.2);opacity:0;transition:transform 1.1s var(--ease),opacity .4s}
+.a-duo.in .big{transform:scale(1);opacity:1}
+.a-duo img{position:absolute;bottom:0;height:80%;width:auto;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 14%);mask-image:linear-gradient(to top,transparent 0,#000 14%);transition:transform 1s var(--ease) .25s,opacity .8s .25s;opacity:0}
+.a-duo .l{left:-4%;transform:translateX(-30px)}
+.a-duo .f{right:-3%;transform:translateX(30px);height:77%}
+.a-duo.in img{opacity:1;transform:none}
+.a-duo .tag{position:absolute;background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 10px 24px rgba(44,46,95,.14);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.a-duo .t1{left:18px;top:20px}.a-duo .t2{right:18px;top:64px}
+.a-next{background:var(--komaru);color:#fff}
+.a-next .wrap{display:flex;align-items:center;gap:28px;min-height:84px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
+.a-next .lab{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.6)}
+.a-next .c{font-size:20px;font-weight:600}
+.a-next .d{color:rgba(255,255,255,.74)}
+.a-next .btn{margin-left:auto}
+.a-sec{padding:96px 0}
+.a-sec.bone{background:var(--bone)}
+.a-sec h2{font-size:clamp(34px,4.6vw,60px)}
+.a-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.a-split p{color:var(--komaru-80);font-size:18px;margin-top:20px;max-width:46ch}
+.a-areas{display:grid;gap:0;border-top:1px solid var(--line)}
+.a-areas div{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);font-size:clamp(24px,2.8vw,36px);font-weight:600;letter-spacing:-.02em;text-transform:lowercase;transition:padding .3s var(--ease),color .3s}
+.a-areas div:hover{padding-left:14px;color:var(--crimson)}
+.a-areas small{font-size:13px;font-weight:500;color:var(--komaru-60);letter-spacing:0;text-transform:none}
+.a-stats{display:flex;gap:56px;flex-wrap:wrap;margin-top:40px}
+.a-stats b{display:block;font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1}
+.a-stats span{font-size:13px;color:var(--komaru-60)}
+.a-courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.a-cc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .25s var(--ease),box-shadow .25s}
+.a-cc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(44,46,95,.12)}
+.a-cc .date{font-size:30px;font-weight:600;letter-spacing:-.02em}
+.a-cc h3{font-size:20px}
+.a-cc p{font-size:14px;color:var(--komaru-60)}
+.a-cc .foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-weight:600;font-size:14px}
+@media(max-width:860px){
+  .a-hero .wrap,.a-split{grid-template-columns:1fr}
+  .a-courses{grid-template-columns:1fr}
+  .a-next .btn{margin-left:0}
+  .a-stats{gap:28px}.a-stats b{font-size:40px}
+  .a-sec{padding:64px 0}
+}
+
+/* ============ B · agenda ============ */
+.b-hero{background:var(--komaru);color:#fff;padding:64px 0 0;overflow:hidden;position:relative}
+.b-hero h1{font-size:clamp(52px,10vw,150px)}
+.b-hero .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.b-hero .top p{max-width:36ch;color:rgba(255,255,255,.74);font-size:18px;margin-bottom:12px}
+.b-line{position:relative;margin:64px 0 0;padding:0 0 56px}
+.b-months{display:grid;grid-template-columns:repeat(12,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.b-months span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);padding-top:14px;position:relative}
+.b-months span::before{content:"";position:absolute;left:0;top:-5px;width:1px;height:9px;background:rgba(255,255,255,.3)}
+.b-ev{position:absolute;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--crimson);border:0;padding:0;cursor:pointer;transform:scale(0);transition:transform .5s var(--ease)}
+.b-ev.alt{background:#fff}
+.b-line.in .b-ev{transform:scale(1)}
+.b-ev:hover,.b-ev:focus-visible{transform:scale(1.5)!important}
+.b-ev .tip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:#fff;color:var(--komaru);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.b-ev:hover .tip,.b-ev:focus-visible .tip{opacity:1}
+.b-prog{position:absolute;left:0;top:-1px;height:2px;background:var(--crimson);width:0;transition:width 1.6s var(--ease)}
+.b-line.in .b-prog{width:100%}
+.b-legend{display:flex;gap:22px;margin-top:22px;font-size:13px;color:rgba(255,255,255,.7);flex-wrap:wrap}
+.b-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--crimson);margin-right:8px}
+.b-legend i.alt{background:#fff}
+.b-list{padding:40px 0 96px}
+.b-row{display:grid;grid-template-columns:180px minmax(0,1fr) 200px 110px 150px;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.b-row::before{content:"";position:absolute;inset:0 -16px;background:#fff;border-radius:var(--r);opacity:0;transition:opacity .25s;z-index:-1}
+.b-row:hover::before{opacity:1}
+.b-row .date{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.b-row .date small{display:block;font-size:13px;font-weight:500;color:var(--komaru-60);letter-spacing:0}
+.b-row h3{font-size:24px;letter-spacing:-.01em}
+.b-row .sub{font-size:14px;color:var(--komaru-60);margin-top:4px}
+.b-row .meta{font-size:14px;color:var(--komaru-80)}
+.b-row .price{font-size:20px;font-weight:600}
+.b-row .go{justify-self:end}
+.b-list h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+.b-strip{background:var(--bone);padding:80px 0}
+.b-strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.b-strip .card{background:#fff;border-radius:var(--r);padding:28px;border:1px solid var(--line)}
+.b-strip .card b{display:block;font-size:56px;letter-spacing:-.03em;line-height:1;font-weight:600}
+.b-strip .card span{color:var(--komaru-60);font-size:14px}
+.b-duo{padding:96px 0}
+.b-duo .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.b-duo .p{display:flex;align-items:flex-end;gap:20px;background:var(--komaru-10);border-radius:var(--r);overflow:hidden;padding:0 28px 0 0;min-height:240px}
+.b-duo .p img{height:240px;width:auto;flex:none;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 18%);mask-image:linear-gradient(to top,transparent 0,#000 18%)}
+.b-duo .p div{padding:28px 0}
+.b-duo h3{font-size:22px}.b-duo p{font-size:14px;color:var(--komaru-80);margin-top:6px}
+@media(max-width:960px){
+  .b-row{grid-template-columns:1fr auto;gap:8px 16px}
+  .b-row .meta{grid-column:1}.b-row .price{grid-column:2;grid-row:1}
+  .b-row .go{grid-column:1/-1;justify-self:start}
+  .b-strip .wrap,.b-duo .wrap{grid-template-columns:1fr}
+  .b-months span{font-size:9px;letter-spacing:.04em}
+  .b-duo .p img{height:150px}.b-duo .p{min-height:150px;gap:12px}.b-duo h3{font-size:18px}
+}
+
+/* ============ C · o ponto ============ */
+.c-stage{height:300vh;position:relative}
+.c-sticky{position:sticky;top:72px;height:calc(100vh - 72px);overflow:hidden;display:grid;place-items:center}
+.c-ball{position:absolute;width:min(78vw,78vh);aspect-ratio:1;border-radius:50%;background:var(--crimson);will-change:transform}
+.c-copy{position:relative;text-align:center;color:#fff;z-index:2;padding:0 16px;will-change:opacity,transform}
+.c-copy h1{font-size:clamp(40px,7vw,96px)}
+.c-copy p{margin-top:18px;font-size:18px;color:rgba(255,255,255,.88)}
+.c-copy2{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:2;opacity:0;padding:0 16px}
+.c-copy2 h2{font-size:clamp(38px,6.4vw,88px)}
+.c-copy2 .dotslot{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--crimson);vertical-align:baseline;margin-left:.04em}
+.c-copy2 p{font-size:18px;color:var(--komaru-80);margin:22px auto 0;max-width:42ch}
+.c-hint{position:absolute;bottom:calc(50% - min(39vw,39vh) + 36px);left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#fff;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px}
+.c-hint i{width:1.5px;height:34px;background:rgba(255,255,255,.7);animation:drip 1.6s var(--ease) infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.c-ch{padding:0 0 40px}
+.c-chap{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:40px;padding:72px 0;border-top:1px solid var(--line);align-items:start}
+.c-chap .n{font-size:15px;font-weight:600;color:var(--crimson);display:flex;align-items:center;gap:10px}
+.c-chap h3{font-size:clamp(40px,5.4vw,76px)}
+.c-chap p{font-size:18px;color:var(--komaru-80);max-width:40ch}
+.c-chap ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.c-chap li{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:600}
+.c-chap li span{font-weight:500;color:var(--komaru-60)}
+.c-photo{position:relative;padding:40px 0 110px}
+.c-photo .frame{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/8;background:var(--komaru-10)}
+.c-photo .pair{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--page)}
+.c-photo .pair span{overflow:hidden;display:block}
+.c-photo .pair img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;transform:scale(1.12);will-change:transform}
+.c-photo .over{position:absolute;left:0;right:0;bottom:0;padding:40px;background:linear-gradient(to top,rgba(31,33,71,.85),transparent);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.c-photo .over h2{font-size:clamp(30px,4vw,54px)}
+.c-photo .stats{display:flex;gap:36px}
+.c-photo .stats b{display:block;font-size:40px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.c-photo .stats span{font-size:12px;color:rgba(255,255,255,.75)}
+@media(max-width:860px){
+  .c-ball{width:min(132vw,72vh)}.c-hint{display:none}
+  .c-chap{grid-template-columns:1fr;gap:18px;padding:56px 0}
+  .c-photo .frame{aspect-ratio:4/5}
+  .c-photo .over{padding:24px}
+  .c-photo .stats{gap:22px}.c-photo .stats b{font-size:30px}
+}
+
+#v-o iframe{display:block;width:100%;height:100vh;height:100dvh;border:0}
+body.v-o .nav,body.v-o .endcta{display:none}
+/* shared footer cta */
+.endcta{background:var(--komaru);color:#fff;padding:96px 0 120px;text-align:center}
+.endcta h2{font-size:clamp(36px,5vw,68px)}
+.endcta p{color:rgba(255,255,255,.74);margin:16px auto 30px;max-width:46ch;font-size:18px}
+.endcta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="pg-logo" viewBox="0 0 1000 283.92"><path fill="currentColor" d="M22.37,233.61H4.39v49.22h17.98c12.78,0,22.63-7.11,22.63-24.61s-9.85-24.61-22.63-24.61ZM22.37,276.47h-11.62v-36.78h11.62c8.68,0,16.07,4.99,16.07,18.52s-7.38,18.25-16.07,18.25Z"/> <polygon fill="currentColor" points="76.45 260.07 102.29 260.07 102.29 254.46 76.45 254.46 76.45 239.21 102.63 239.21 102.63 233.61 70.09 233.61 70.09 282.83 102.97 282.83 102.97 277.16 76.45 277.16 76.45 260.07"/> <polygon fill="currentColor" points="160.26 270.87 134.35 233.61 128.74 233.61 128.74 282.83 134.83 282.83 134.83 244.41 161.28 282.83 166.34 282.83 166.34 233.61 160.26 233.61 160.26 270.87"/> <polygon fill="currentColor" points="190.41 239.21 204.76 239.21 204.76 282.83 211.12 282.83 211.12 239.21 225.41 239.21 225.41 233.61 190.41 233.61 190.41 239.21"/> <path fill="currentColor" d="M258.5,233.61l-17.02,49.22h6.7l3.49-10.12h21.67l3.42,10.12h6.77l-16.88-49.22h-8.13ZM253.57,267.11l8.96-26.05,8.89,26.05h-17.84Z"/> <polygon fill="currentColor" points="313.39 233.61 307.03 233.61 307.03 282.83 339.37 282.83 339.37 277.16 313.39 277.16 313.39 233.61"/> <polygon fill="currentColor" points="400.55 260.07 426.39 260.07 426.39 254.46 400.55 254.46 400.55 239.21 426.73 239.21 426.73 233.61 394.19 233.61 394.19 282.83 427.07 282.83 427.07 277.16 400.55 277.16 400.55 260.07"/> <path fill="currentColor" d="M470.82,233.61h-17.98v49.22h17.98c12.78,0,22.63-7.11,22.63-24.61s-9.85-24.61-22.63-24.61ZM470.82,276.47h-11.62v-36.78h11.62c8.68,0,16.07,4.99,16.07,18.52s-7.38,18.25-16.07,18.25Z"/> <path fill="currentColor" d="M549.65,267.24c0,6.84-3.76,10.94-12.44,10.94s-12.51-4.1-12.51-10.94v-33.63h-6.36v35c0,9.98,6.42,15.31,18.8,15.31s18.87-5.33,18.87-15.31v-35h-6.36v33.63Z"/> <path fill="currentColor" d="M603.24,277.57c-8.61,0-15.79-4.72-15.79-19.35s7.11-19.62,15.79-19.62c6.36,0,11.89,2.39,13.74,9.09l5.88-2.53c-1.91-8.13-9.37-12.65-19.69-12.65-12.78,0-22.28,7.11-22.28,25.7s9.57,25.7,22.28,25.7c10.32,0,17.85-4.58,19.76-12.85l-5.88-2.53c-1.85,6.84-7.45,9.03-13.81,9.03Z"/> <path fill="currentColor" d="M659.03,233.61l-17.02,49.22h6.7l3.49-10.12h21.67l3.42,10.12h6.77l-16.88-49.22h-8.13ZM654.1,267.11l8.96-26.05,8.89,26.05h-17.84Z"/> <polygon fill="currentColor" points="700.04 239.21 714.4 239.21 714.4 282.83 720.76 282.83 720.76 239.21 735.04 239.21 735.04 233.61 700.04 233.61 700.04 239.21"/> <rect fill="currentColor" x="759.11" y="234.43" width="6.36" height="48.4"/> <path fill="currentColor" d="M813.66,232.52c-13.2,0-23.1,7.11-23.1,25.7s9.84,25.7,23.1,25.7,22.63-7.11,22.63-25.7-9.84-25.7-22.63-25.7ZM813.66,277.57c-9.09,0-16.54-4.65-16.54-19.35s7.45-19.62,16.54-19.62,16.07,4.99,16.07,19.62-7.39,19.35-16.07,19.35Z"/> <polygon fill="currentColor" points="892.89 270.87 866.99 233.61 861.38 233.61 861.38 282.83 867.46 282.83 867.46 244.41 893.92 282.83 898.98 282.83 898.98 233.61 892.89 233.61 892.89 270.87"/> <path fill="currentColor" d="M51.86,32.14C27.41,32.14,0,42.79,0,82.03v107.06h18.53l-.2-60.14.99-.4c6.11,9.66,17.55,18.33,37.46,18.33,29.77,0,47.12-19.52,47.12-57.18,0-40.42-20.11-57.58-52.05-57.58ZM51.07,129.74c-18.34,0-31.94-11.83-32.73-26.03v-21.3c-.2-23.66,15.18-33.32,33.12-33.32,22.08,0,33.72,13.01,33.72,40.03s-11.43,40.62-34.11,40.62Z"/> <path fill="currentColor" d="M119.89,72.17v71.57h18.34v-68.03c0-15.97,6.51-23.86,21.49-23.86h16.37v-16.56h-20.31c-21.1,0-35.89,9.86-35.89,36.87Z"/> <path fill="currentColor" d="M530.04,32.14c-18.53,0-32.34,5.32-39.63,16.96-7.3-11.83-21.49-16.96-39.83-16.96-28.39,0-46.53,10.84-46.53,40.42v71.18h18.34l.2-67.43c0-22.08,12.42-27.8,28.99-27.8s29.18,5.72,29.18,27.21v68.03h18.34v-67.43c0-22.08,12.42-27.8,28.99-27.8s29.18,5.72,29.18,27.21v68.03h18.34v-73.55c0-27.6-17.94-38.05-45.55-38.05Z"/> <path fill="currentColor" d="M712.64,112.59l.2-61.12h29.58v-16.17h-29.97V8.87h-17.74v108.45c0,17.94,10.84,26.42,25.24,26.42h24.65v-17.15h-17.55c-8.68,0-14.39-4.14-14.39-14Z"/> <polygon fill="currentColor" points="762.53 143.74 780.87 143.74 781.06 35.3 762.53 35.3 762.53 143.74"/> <path fill="currentColor" d="M770.22,0c-8.09,0-12.22,3.94-12.22,11.63s3.94,11.63,12.22,11.63,12.03-3.75,12.03-11.63-4.14-11.63-12.03-11.63Z"/> <path fill="currentColor" d="M898.98,113.77l-18.93-3.74c-3.15,13.01-12.62,19.72-28.59,19.72-24.06,0-34.7-14.39-34.7-41.01s11.63-39.44,33.52-39.44c16.76,0,27.41,9.66,29.58,22.28l18.93-3.15c-3.35-20.9-19.91-36.28-48.31-36.28-33.92,0-52.45,18.53-52.45,57.18s17.35,57.57,53.24,57.57c28.4,0,42.39-12.22,47.72-33.12Z"/> <path fill="currentColor" d="M271.72,107.06v-34.9c0-27.01-14.79-36.87-35.89-36.87h-39.61v16.56h35.67c14.99,0,21.49,7.89,21.49,23.86v7.49l-37.27.2c-21.1,0-34.7,10.45-34.7,30.95,0,19.32,13.61,32.53,42.79,32.53,27.01,0,47.52-11.24,47.52-39.83ZM199.36,113.37c0-11.24,5.32-18.93,22.68-18.93h31.74v13.6c0,15.78-8.87,25.44-28.99,25.44-18.53,0-25.43-8.68-25.43-20.11Z"/> <path fill="currentColor" d="M680.3,107.06v-34.9c0-27.01-14.79-36.87-35.89-36.87h-39.61v16.56h35.67c14.99,0,21.49,7.89,21.49,23.86v7.49l-37.27.2c-21.1,0-34.7,10.45-34.7,30.95,0,19.32,13.61,32.53,42.79,32.53,27.01,0,47.52-11.24,47.52-39.83ZM662.35,108.05c0,15.78-8.87,25.44-28.99,25.44-18.53,0-25.43-8.68-25.43-20.11s5.32-18.93,22.68-18.93h31.74v13.6Z"/> <path fill="var(--crimson)" d="M973.02,89.78c-14.9,0-26.98,12.08-26.98,26.98s12.08,26.98,26.98,26.98,26.98-12.08,26.98-26.98-12.08-26.98-26.98-26.98Z"/> <path fill="currentColor" d="M374.48,161.68c-.89-1.07-1.84-2.09-2.85-3.06-9.65-9.34-23.31-12.66-36.41-12.66-29.44,0-46.52,14.43-49.67,43.14h17.15c2.82-17.42,13.48-27.36,32.53-27.36s29.75,9.94,32.53,27.36h17.18c-.64-5.78-1.89-11.53-4.1-16.92-1.58-3.8-3.72-7.34-6.36-10.49Z"/> <path fill="currentColor" d="M335.84,32.15c-.21,0-.42,0-.62,0-32.73,0-50.28,17.75-50.28,53.24,0,10.24,1.34,20.88,6.08,30.09,4.02,7.79,10.5,13.82,18.52,17.34,5.02,2.21,10.23,3.23,15.61,3.98,5.07.71,10.35.87,15.58.4,7.11-.63,14.12-2.43,20.38-5.58,9.71-4.88,18.14-12.41,21.47-23.04,2.32-7.4,2.91-15.27,2.91-22.99,0-3.21-.14-6.42-.47-9.61-.62-6.02-1.89-12.01-4.19-17.61-1.44-3.47-3.38-6.71-5.71-9.65h13.76v-16.56h-53.04ZM368.54,85.38c0,24.25-10.45,36.48-33.32,36.48s-33.32-12.22-33.32-36.48,10.84-37.46,33.32-37.46,33.32,13.8,33.32,37.46Z"/></symbol>
+</svg>
+
+<header class="nav"><div class="wrap">
+  <a href="#" aria-label="Pragmatic Dental Education"><svg viewBox="0 0 1000 283.92" aria-hidden="true"><use href="#pg-logo"/></svg></a>
+  <ul><li><a href="#">Sobre nós</a></li><li><a href="#">Cursos</a></li><li><a href="#">Blog</a></li><li><a href="#">Recursos</a></li></ul>
+  <a class="btn btn-accent" href="#">Inscrever-me</a>
+</div></header>
+
+<main class="variant" id="v-o"><iframe id="ofr" title="Homepage atual" data-src="../index.html#inicio"></iframe></main>
+
+<!-- ================= A ================= -->
+<main class="variant" id="v-a">
+<section class="a-hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>formação para dentistas</span>
+    <h1 class="disp" style="margin-top:18px">dois clínicos.<br>uma forma de ensinar<span class="em">.</span></h1>
+    <p>Lucas Ferreira Pedrosa e Felipe Franco de Sousa ensinam reabilitação oral protética, periodontologia e implantologia como a praticam: com protocolos que funcionam na cadeira.</p>
+    <div class="cta"><a class="btn btn-accent" href="#">Ver cursos 2027</a><a class="btn btn-ghost" href="#">Conhecer-nos</a></div>
+  </div>
+  <div class="a-duo" id="aduo">
+    <span class="big"></span>
+    <img class="l" src="../img/lucas.webp" alt="Lucas Ferreira Pedrosa">
+    <img class="f" src="../img/felipe.webp" alt="Felipe Franco de Sousa">
+    <span class="tag t1"><span class="dot"></span>Lucas</span>
+    <span class="tag t2"><span class="dot"></span>Felipe</span>
+  </div>
+</div></section>
+<div class="a-next"><div class="wrap">
+  <span class="lab">Próximo curso</span>
+  <span class="c">Curso de Prótese Fixa</span>
+  <span class="d">18–20 mar + 16–17 abr 2027 · Lisboa</span>
+  <a class="btn btn-accent" href="#">Reservar lugar</a>
+</div></div>
+<section class="a-sec"><div class="wrap a-split">
+  <div class="reveal">
+    <span class="eyebrow">o que ensinamos</span>
+    <h2 class="disp" style="margin-top:14px">três áreas. a mesma cadeira<span class="em">.</span></h2>
+    <p>Dez anos a formar dentistas, sempre com casos reais e mãos na massa.</p>
+    <div class="a-stats"><div><b>10</b><span>anos a formar</span></div><div><b>+500</b><span>dentistas formados</span></div><div><b>32</b><span>edições</span></div></div>
+  </div>
+  <div class="a-areas reveal">
+    <div>reabilitação oral protética <small>coroas, vertiprep, facetas</small></div>
+    <div>periodontologia <small>tecidos e estética</small></div>
+    <div>implantologia <small>do plano à prótese</small></div>
+  </div>
+</div></section>
+<section class="a-sec bone"><div class="wrap">
+  <span class="eyebrow">cursos 2027</span>
+  <h2 class="disp" style="margin-top:14px">próximas datas<span class="em">.</span></h2>
+  <div class="a-courses">
+    <article class="a-cc reveal"><div class="date">18 mar</div><h3>Curso de Prótese Fixa</h3><p>Coroas, vertiprep e restaurações indiretas. Dois módulos com hands-on.</p><div class="foot"><span>Lisboa · 5 dias</span><span>€2250</span></div></article>
+    <article class="a-cc reveal"><div class="date">16 set</div><h3>Curso de Prótese Fixa</h3><p>Coroas, vertiprep e restaurações indiretas. Dois módulos com hands-on.</p><div class="foot"><span>Lisboa · 5 dias</span><span>€2250</span></div></article>
+    <article class="a-cc reveal"><div class="date">23 nov</div><h3>Reabilitação com Facetas</h3><p>Do planeamento à cimentação, com casos reais.</p><div class="foot"><span>Lisboa · 4 dias</span><span>€1950</span></div></article>
+  </div>
+</div></section>
+</main>
+
+<!-- ================= B ================= -->
+<main class="variant" id="v-b">
+<section class="b-hero on-dark"><div class="wrap">
+  <div class="top">
+    <div><span class="eyebrow" style="color:#fff"><span class="dot"></span>agenda de formação</span>
+    <h1 class="disp" style="margin-top:18px">2027 na cadeira<span class="em">.</span></h1></div>
+    <div><p>Prótese fixa, facetas e vertiprep, com Lucas Ferreira Pedrosa e Felipe Franco de Sousa. Escolha a data e reserve o lugar.</p>
+    <a class="btn btn-accent" href="#blist">Ver datas</a></div>
+  </div>
+  <div class="b-line" id="bline">
+    <span class="b-prog"></span>
+    <div class="b-months"><span>jan</span><span>fev</span><span>mar</span><span>abr</span><span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span>dez</span></div>
+    <button class="b-ev alt" style="left:19.62%;transition-delay:0.30s" aria-label="Aesthetic Dentistry · 12 mar"><span class="tip">Aesthetic Dentistry · 12 mar</span></button>
+    <button class="b-ev" style="left:21.24%;transition-delay:0.45s" aria-label="Prótese Fixa · 18–20 mar"><span class="tip">Prótese Fixa · 18–20 mar</span></button>
+    <button class="b-ev" style="left:29.17%;transition-delay:0.60s" aria-label="Prótese Fixa · 16–17 abr"><span class="tip">Prótese Fixa · 16–17 abr</span></button>
+    <button class="b-ev alt" style="left:46.11%;transition-delay:0.75s" aria-label="Aesthetic Dentistry · 17 jun"><span class="tip">Aesthetic Dentistry · 17 jun</span></button>
+    <button class="b-ev" style="left:70.83%;transition-delay:0.90s" aria-label="Prótese Fixa · 16–18 set"><span class="tip">Prótese Fixa · 16–18 set</span></button>
+    <button class="b-ev" style="left:78.76%;transition-delay:1.05s" aria-label="Prótese Fixa · 15–16 out"><span class="tip">Prótese Fixa · 15–16 out</span></button>
+    <button class="b-ev" style="left:89.44%;transition-delay:1.20s" aria-label="Facetas · 23–26 nov"><span class="tip">Facetas · 23–26 nov</span></button>
+    <div class="b-legend"><span><i></i>Cursos FromRoots (Lisboa)</span><span><i class="alt"></i>Aesthetic Dentistry · módulo vertiprep</span></div>
+  </div>
+</div></section>
+<section class="b-list" id="blist"><div class="wrap">
+  <h2 class="disp">todas as datas<span class="em">.</span></h2>
+  <a class="b-row reveal" href="#"><div class="date">12 mar<small>e 17 jun</small></div><div><h3>Aesthetic Dentistry</h3><div class="sub">Módulo vertiprep · com Rosana Mendes, Paulo Carvalho e Jorge André Cardoso</div></div><div class="meta">Sessão · a confirmar</div><div class="price">—</div><span class="btn btn-ghost go">Saber mais</span></a>
+  <a class="b-row reveal" href="#"><div class="date">18–20 mar<small>+ 16–17 abr</small></div><div><h3>Curso de Prótese Fixa</h3><div class="sub">Coroas, vertiprep e restaurações indiretas. Dois módulos com hands-on.</div></div><div class="meta">Lisboa · 5 dias · 40 h</div><div class="price">€2250</div><span class="btn btn-accent go">Inscrever</span></a>
+  <a class="b-row reveal" href="#"><div class="date">16–18 set<small>+ 15–16 out</small></div><div><h3>Curso de Prótese Fixa</h3><div class="sub">Coroas, vertiprep e restaurações indiretas. Dois módulos com hands-on.</div></div><div class="meta">Lisboa · 5 dias · 40 h</div><div class="price">€2250</div><span class="btn btn-accent go">Inscrever</span></a>
+  <a class="b-row reveal" href="#"><div class="date">23–26 nov</div><div><h3>Reabilitação com Facetas</h3><div class="sub">Do planeamento à cimentação, com casos reais.</div></div><div class="meta">Lisboa · 4 dias · 32 h</div><div class="price">€1950</div><span class="btn btn-accent go">Inscrever</span></a>
+</div></section>
+<section class="b-strip"><div class="wrap">
+  <div class="card reveal"><b>10<span class="em">.</span></b><span>anos a formar</span></div>
+  <div class="card reveal"><b>+500</b><span>dentistas formados</span></div>
+  <div class="card reveal"><b>32</b><span>edições</span></div>
+</div></section>
+<section class="b-duo"><div class="wrap">
+  <div class="p reveal"><img src="../img/lucas.webp" alt="Lucas Ferreira Pedrosa"><div><h3>Lucas Ferreira Pedrosa</h3><p>Reabilitação oral protética, periodontologia e implantologia.</p></div></div>
+  <div class="p reveal"><img src="../img/felipe.webp" alt="Felipe Franco de Sousa"><div><h3>Felipe Franco de Sousa</h3><p>Reabilitação oral protética, periodontologia e implantologia.</p></div></div>
+</div></section>
+</main>
+
+<!-- ================= C ================= -->
+<main class="variant" id="v-c">
+<section class="c-stage" id="cstage"><div class="c-sticky">
+  <span class="c-ball" id="cball"></span>
+  <div class="c-copy" id="ccopy"><h1 class="disp">o detalhe<br>muda o caso</h1><p>Formação clínica para dentistas</p></div>
+  <div class="c-copy2" id="ccopy2"><div><h2 class="disp">aprenda com quem pratica<span class="dotslot" id="cslot"></span></h2><p>Lucas Ferreira Pedrosa e Felipe Franco de Sousa. Dez anos, +500 dentistas, 32 edições.</p></div></div>
+  <div class="c-hint" id="chint">scroll<i></i></div>
+</div></section>
+<section class="c-ch"><div class="wrap">
+  <div class="c-chap reveal"><div class="n"><span class="dot"></span>01</div><h3 class="disp">aprender<span class="em">.</span></h3><div><p>Cursos presenciais em Lisboa, com teoria curta e muito hands-on.</p><ul><li>Prótese Fixa <span>18 mar · 16 set</span></li><li>Facetas <span>23 nov</span></li><li>Aesthetic Dentistry · vertiprep <span>12 mar · 17 jun</span></li></ul></div></div>
+  <div class="c-chap reveal"><div class="n"><span class="dot"></span>02</div><h3 class="disp">praticar<span class="em">.</span></h3><div><p>Protocolos passo a passo, com materiais e tempos, para aplicar na segunda-feira seguinte.</p></div></div>
+  <div class="c-chap reveal"><div class="n"><span class="dot"></span>03</div><h3 class="disp">partilhar<span class="em">.</span></h3><div><p>Esquemas, vídeos e casos clínicos na biblioteca de recursos, e notas da clínica no blog.</p><ul><li>Esquemas <span>PDF</span></li><li>Vídeos <span>passo a passo</span></li><li>Casos clínicos <span>antes e depois</span></li></ul></div></div>
+</div></section>
+<section class="c-photo"><div class="wrap">
+  <div class="frame reveal"><div class="pair"><span><img class="cimg" src="../img/lucas-local.jpg" alt="Lucas Ferreira Pedrosa"></span><span><img class="cimg" src="../img/felipe-local.jpg" alt="Felipe Franco de Sousa"></span></div>
+    <div class="over"><h2 class="disp">lucas e felipe<span class="em">.</span></h2><div class="stats"><div><b>10</b><span>anos</span></div><div><b>+500</b><span>dentistas</span></div><div><b>32</b><span>edições</span></div></div></div>
+  </div>
+</div></section>
+</main>
+
+<section class="endcta on-dark"><div class="wrap">
+  <h2 class="disp">reserve o seu lugar<span class="em">.</span></h2>
+  <p>As turmas são pequenas, para que cada dentista tenha tempo de cadeira com os formadores.</p>
+  <div class="row"><a class="btn btn-accent" href="#">Ver cursos 2027</a><a class="btn btn-ghost" href="#">Falar connosco</a></div>
+</div></section>
+
+<nav class="sw" aria-label="Escolher proposta">
+  <button data-v="o"><b>0</b><span>Atual</span></button>
+  <button data-v="a"><b>A</b><span>Fundadores</span></button>
+  <button data-v="b"><b>B</b><span>Agenda 2027</span></button>
+  <button data-v="c"><b>C</b><span>O ponto</span></button>
+</nav>
+
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+function show(v){
+  document.querySelectorAll('.variant').forEach(m=>m.classList.toggle('on',m.id==='v-'+v));
+  document.querySelectorAll('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  document.body.className='v-'+v;
+  if(v==='o'){const f=document.getElementById('ofr');if(!f.src)f.src=f.dataset.src}
+  scrollTo(0,0);
+  document.querySelectorAll('#v-'+v+' .reveal,#v-'+v+' #aduo,#v-'+v+' #bline').forEach(el=>{el.classList.remove('in');io.observe(el)});
+  try{history.replaceState(null,'','#'+v)}catch(e){}
+  onScroll();
+}
+document.querySelectorAll('.sw button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+// C: scroll-driven dot
+const stage=document.getElementById('cstage'),ball=document.getElementById('cball'),c1=document.getElementById('ccopy'),c2=document.getElementById('ccopy2'),slot=document.getElementById('cslot'),hint=document.getElementById('chint'),cimgs=[...document.querySelectorAll('.cimg')];
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function onScroll(){
+  if(!document.body.classList.contains('v-c'))return;
+  const r=stage.getBoundingClientRect(),total=stage.offsetHeight-innerHeight;
+  const p=reduce?1:clamp(-r.top/total,0,1);
+  // phase 1 (0-.45): ball grows past viewport; phase 2 (.45-.85): shrinks into the period slot
+  const sticky=ball.parentElement.getBoundingClientRect();
+  const bw=ball.offsetWidth;
+  const cx=sticky.width/2,cy=sticky.height/2;
+  const s=slot.getBoundingClientRect();
+  const tx=s.left+s.width/2-sticky.left-cx,ty=s.top+s.height/2-sticky.top-cy,ts=s.width/bw;
+  let scale,x=0,y=0;
+  if(p<.4){scale=1+p/.4*1.6}
+  else{const q=clamp((p-.4)/.45,0,1),e=1-Math.pow(1-q,3);scale=2.6+(ts-2.6)*e;x=tx*e;y=ty*e}
+  ball.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
+  c1.style.opacity=clamp(1-p/.3,0,1);c1.style.transform=`translateY(${-p*120}px)`;
+  hint.style.opacity=clamp(1-p/.1,0,1);
+  const o2=clamp((p-.55)/.25,0,1);c2.style.opacity=o2;
+  slot.style.opacity=p>.84?1:0;ball.style.opacity=p>.84?0:1;
+  cimgs.forEach((im,i)=>{const ir=im.getBoundingClientRect();const k=clamp(1-(ir.top+ir.height/2)/innerHeight,0,1);im.style.transform=`scale(${1.12-k*.12}) translateY(${(i?1:-1)*(1-k)*12}px)`})
+}
+addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener('resize',onScroll);
+show((location.hash||'#a').slice(1).replace(/[^abco]/g,'')||'a');
+</script>
